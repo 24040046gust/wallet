@@ -1,0 +1,702 @@
+:root {
+    --primary-color: #556B2F;
+    --secondary-color: #F8F8FF;
+    --background-color: #1E1E1E;
+    --text-color: #F8F8FF;
+    --success-color: #4CAF50;
+    --error-color: #F44336;
+    --desktop-bg: #222;
+    --card-bg: #2c2c2c;
+}
+
+/* ESTILOS BASE (MÓVIL) */
+body {
+    font-family: 'Inter', Arial, sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+
+main {
+    width: 100%;
+    max-width: 420px;
+    padding: 20px;
+    box-sizing: border-box;
+    position: relative;
+    margin: 0 auto;
+    margin-top: 60px;
+    margin-bottom: 20px;
+    min-height: calc(100vh - 80px);
+    z-index: 1;
+}
+
+header {
+    width: 100%;
+    max-width: 420px;
+    padding: 10px 20px;
+    position: fixed;
+    top: 0;
+    background-color: var(--background-color);
+    z-index: 10;
+    border-bottom: 2px solid var(--primary-color);
+}
+
+header > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    font-size: 1.5em;
+    color: var(--primary-color);
+    margin: 0;
+}
+
+header button {
+    background-color: var(--primary-color);
+    color: var(--text-color);
+    border: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+header button:hover { background-color: #6d854e; }
+
+.container {
+    background-color: var(--card-bg);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+}
+
+.form-group { margin-bottom: 20px; }
+.form-group label { display: block; margin-bottom: 8px; font-weight: bold; color: var(--text-color); }
+
+.form-group input, .form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #444;
+    border-radius: 8px;
+    background-color: #333;
+    color: var(--text-color);
+    box-sizing: border-box;
+    transition: border-color 0.2s;
+}
+.form-group input:focus, .form-group select:focus {
+    border-color: var(--primary-color);
+    outline: none;
+}
+
+.btn {
+    background-color: var(--primary-color);
+    color: var(--text-color);
+    border: none;
+    padding: 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: bold;
+    transition: background-color 0.3s;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+}
+.btn:hover { background-color: #6d854e; }
+.btn--block { width: 100%; }
+
+.btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: transparent;
+    color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+    padding: 10px 15px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s;
+    margin-bottom: 20px;
+}
+
+.btn-back:hover {
+    background-color: var(--primary-color);
+    color: var(--text-color);
+}
+
+/* TARJETAS MEJORADAS */
+.wallet-card {
+    background: linear-gradient(135deg, #2c2c2c, #3a3a3a);
+    border-radius: 15px;
+    padding: 25px;
+    margin: 15px 0;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+    border: 1px solid #444;
+    position: relative;
+    overflow: hidden;
+    min-height: 180px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.3s ease;
+    /* Las siguientes líneas son clave para que la imagen se aplique */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.wallet-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-color), #6d854e);
+}
+
+.wallet-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0.3) 100%);
+    border-radius: 15px;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.add-button {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, var(--primary-color), #6d854e);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2em;
+    color: var(--text-color);
+    text-decoration: none;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    transition: all 0.3s;
+    z-index: 100;
+}
+
+.add-button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+}
+
+.message { padding: 10px; border-radius: 5px; margin-bottom: 15px; text-align: center; }
+.message--error { background-color: var(--error-color); color: var(--text-color); }
+
+.card-header, .card-footer { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: flex-start; 
+    position: relative;
+    z-index: 2;
+}
+
+.card-bank-logo { 
+    font-size: 1.2em; 
+    font-weight: bold; 
+    color: var(--text-color);
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+}
+
+.card-contactless { 
+    font-size: 1.5em; 
+    opacity: 0.8;
+}
+
+.card-number-display { 
+    font-size: 1.3em; 
+    letter-spacing: 2px; 
+    font-weight: 500; 
+    margin: 15px 0; 
+    text-align: left;
+    font-family: 'Courier New', monospace;
+    position: relative;
+    z-index: 2;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+}
+
+.card-info { 
+    display: flex; 
+    justify-content: space-between; 
+    font-size: 0.8em;
+    width: 100%;
+    position: relative;
+    z-index: 2;
+}
+
+.card-name-display { 
+    text-transform: uppercase;
+    font-weight: bold;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+}
+
+.card-expiry {
+    opacity: 0.9;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+}
+
+.card-visa {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 1.2em;
+    font-weight: bold;
+    color: white;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+    z-index: 2;
+}
+
+.card-list { 
+    display: flex; 
+    flex-direction: column; 
+    gap: 15px; 
+    align-items: center;
+    width: 100%;
+}
+
+/* ESTILOS PARA TARJETAS BANCARIAS ESPECÍFICAS */
+.card-nu {
+    background-image: url('images/card_nu.png');
+    color: white;
+}
+
+.card-bbva {
+    background-image: url('images/card_bbva.png');
+    color: white;
+}
+
+.card-banorte {
+    background-image: url('images/card_banorte.png');
+    color: white;
+}
+
+.card-plata {
+    background-image: url('images/card_plata.png');
+    color: white;
+}
+
+.card-santander {
+    background-image: url('images/card_santander.png');
+    color: white;
+}
+
+/* Estilos de respaldo si no hay imágenes */
+.card-nu[style*="background-image"] { background: linear-gradient(135deg, #8A2387, #E94057, #F27121); }
+.card-bbva[style*="background-image"] { background: linear-gradient(135deg, #004481, #0072CE); }
+.card-banorte[style*="background-image"] { background: linear-gradient(135deg, #1E3A8A, #3B82F6); }
+.card-plata[style*="background-image"] { background: linear-gradient(135deg, #374151, #6B7280); }
+.card-santander[style*="background-image"] { background: linear-gradient(135deg, #B80404, #EC0000); }
+
+/* ESCRITORIO (> 768px) */
+@media (min-width: 768px) {
+    body {
+        background-color: var(--desktop-bg);
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        min-height: 100vh;
+        padding: 20px;
+    }
+
+    .app-wrapper {
+        max-width: 1000px;
+        width: 100%;
+        margin: 0 auto;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        overflow: hidden;
+        background-color: var(--background-color);
+        min-height: 90vh;
+        position: relative;
+    }
+
+    main {
+        margin: 0;
+        max-width: 100%;
+        min-height: 100%;
+        padding: 30px 40px;
+        margin-top: 0;
+    }
+
+    header {
+        position: relative;
+        max-width: 100%;
+        padding: 15px 40px;
+        background: linear-gradient(135deg, var(--primary-color), #6d854e);
+        box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        border-bottom: none;
+    }
+    
+    header h1 {
+        font-size: 2em;
+        color: var(--text-color);
+    }
+    
+    header p {
+        font-size: 1.1em;
+        opacity: 0.9;
+    }
+    
+    header button {
+        background-color: rgba(255,255,255,0.2);
+        border: 1px solid rgba(255,255,255,0.3);
+        padding: 8px 15px;
+    }
+
+    .container {
+        background-color: transparent;
+        box-shadow: none;
+        padding: 0;
+        max-width: 500px;
+        margin: 0 auto;
+    }
+
+    .card-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 25px;
+        padding: 20px 0;
+    }
+    
+    .wallet-card {
+        margin: 0;
+        transition: transform 0.3s, box-shadow 0.3s;
+        min-height: 200px;
+    }
+    
+    .wallet-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 35px rgba(0,0,0,0.5);
+    }
+
+    .form-box {
+        max-width: 400px;
+        margin: 0 auto;
+        padding: 40px;
+        background-color: var(--card-bg);
+        border-radius: 15px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    }
+
+    .add-button {
+        bottom: 40px;
+        right: 40px;
+        width: 70px;
+        height: 70px;
+        font-size: 2.2em;
+    }
+}
+
+/* PÁGINAS LOGIN/REGISTER */
+.unified-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: var(--desktop-bg);
+    padding: 20px;
+}
+
+.unified-container {
+    width: 100%;
+    max-width: 400px;
+    background-color: var(--card-bg);
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    border: 1px solid #444;
+}
+
+.unified-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.unified-header h1 {
+    color: var(--primary-color);
+    font-size: 2.5em;
+    margin-bottom: 10px;
+}
+
+.unified-header p {
+    color: #bbb;
+    font-size: 1.1em;
+}
+
+/* TARJETAS FLOTANTES INDEX */
+.hero-section {
+    text-align: center;
+    position: relative;
+    padding: 40px 0;
+}
+
+.floating-cards {
+    position: relative;
+    height: 300px;
+    margin: 50px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.card-floating {
+    position: absolute;
+    width: 300px;
+    height: 180px;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.5s ease;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.card-clear {
+    background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.2);
+    z-index: 2;
+    transform: rotate(-5deg) translateY(-10px);
+}
+
+.card-green {
+    background: linear-gradient(135deg, var(--primary-color), #6d854e);
+    z-index: 1;
+    transform: rotate(5deg) translateY(10px);
+}
+
+.card-floating:hover {
+    transform: scale(1.05) rotate(0deg);
+    box-shadow: 0 20px 45px rgba(0,0,0,0.6);
+    z-index: 3;
+}
+
+.card-header-floating {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-bank-floating {
+    font-size: 1.1em;
+    font-weight: bold;
+    color: var(--text-color);
+}
+
+.card-contactless-floating {
+    font-size: 1.4em;
+    opacity: 0.8;
+}
+
+.card-number-floating {
+    font-size: 1.2em;
+    letter-spacing: 3px;
+    font-weight: 600;
+    text-align: center;
+    font-family: 'Courier New', monospace;
+    margin: 15px 0;
+}
+
+.card-footer-floating {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9em;
+}
+
+.card-name-floating {
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+.card-chip {
+    font-size: 1.3em;
+}
+
+/* ANIMACIONES */
+@keyframes floatCard1 {
+    0%, 100% { transform: rotate(-5deg) translateY(-10px); }
+    50% { transform: rotate(-6deg) translateY(-15px); }
+}
+
+@keyframes floatCard2 {
+    0%, 100% { transform: rotate(5deg) translateY(10px); }
+    50% { transform: rotate(6deg) translateY(15px); }
+}
+
+.card-clear {
+    animation: floatCard1 4s ease-in-out infinite;
+}
+
+.card-green {
+    animation: floatCard2 4s ease-in-out infinite;
+}
+
+.card-floating:hover {
+    animation: none;
+}
+
+.card-clear::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent);
+    border-radius: 15px;
+    pointer-events: none;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .floating-cards {
+        height: 250px;
+        margin: 30px 0;
+    }
+    
+    .card-floating {
+        width: 260px;
+        height: 160px;
+        padding: 20px;
+    }
+    
+    .card-number-floating {
+        font-size: 1em;
+        letter-spacing: 2px;
+    }
+}
+
+@media (max-width: 480px) {
+    .floating-cards {
+        height: 220px;
+        margin: 20px 0;
+    }
+    
+    .card-floating {
+        width: 220px;
+        height: 140px;
+        padding: 15px;
+    }
+    
+    .card-number-floating {
+        font-size: 0.9em;
+        letter-spacing: 1px;
+    }
+    
+    .card-bank-floating {
+        font-size: 1em;
+    }
+}
+
+.hero-title {
+    font-size: 3em;
+    margin-bottom: 10px;
+    background: linear-gradient(135deg, var(--primary-color), #8AA65B);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero-subtitle {
+    font-size: 1.3em;
+    color: #bbb;
+    margin-bottom: 30px;
+}
+
+.cta-buttons {
+    margin-top: 40px;
+}
+
+.cta-buttons .btn {
+    margin: 0 10px;
+    min-width: 150px;
+}
+/* Estilos base para el contenedor de la tarjeta */
+/* Esta sección es una duplicación que se usará para aplicar el background-image */
+.wallet-card {
+    width: 320px; 
+    height: 190px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: white; 
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden; 
+}
+
+/* Estilos para el texto superpuesto (mejora de legibilidad) */
+.wallet-card .card-bank-logo,
+.wallet-card .card-number-display,
+.wallet-card .card-name-display,
+.wallet-card .card-expiry {
+    text-shadow: 0 0 5px rgba(0, 0, 0, 0.8);
+    font-weight: bold;
+}
+
+/* SOLUCIÓN DEFINITIVA - RUTAS CORRECTAS */
+.wallet-card.card-bbva {
+    background: linear-gradient(135deg, #004481, #0072CE) !important;
+    background-image: url('../images/card_bbva.png') !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+}
+
+.wallet-card.card-nu {
+    background: linear-gradient(135deg, #8A2387, #E94057, #F27121) !important;
+    background-image: url('../images/card_nu.png') !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+}
+
+.wallet-card.card-banorte {
+    background: linear-gradient(135deg, #1E3A8A, #3B82F6) !important;
+    background-image: url('../images/card_banorte.png') !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+}
+
+.wallet-card.card-plata {
+    background: linear-gradient(135deg, #374151, #6B7280) !important;
+    background-image: url('../images/card_plata.png') !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+}
+
+.wallet-card.card-santander {
+    background: linear-gradient(135deg, #B80404, #EC0000) !important;
+    background-image: url('../images/card_santander.png') !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+}
